@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Typography — system stacks (swap for next/font on Vercel if desired) */
+    --font-sans:
+      ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+      Arial, sans-serif;
+    --font-mono:
+      ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+      monospace;
+
+    /* Light theme — slate / soft whites */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 217 60% 22%; /* deep navy */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 215 25% 92%;
+    --secondary-foreground: 217 33% 17%;
+    --muted: 215 25% 94%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 43 65% 49%; /* muted gold */
+    --accent-foreground: 222 47% 11%;
+    --gold: 43 74% 49%;
+    --gold-foreground: 222 47% 11%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 24% 86%;
+    --input: 214 24% 86%;
+    --ring: 217 60% 22%;
+    --radius: 0.6rem;
+
+    --sev-critical: 0 72% 51%;
+    --sev-high: 22 90% 52%;
+    --sev-medium: 38 92% 50%;
+    --sev-low: 142 55% 42%;
+    --sev-info: 210 80% 55%;
+  }
+
+  .dark {
+    /* Dark theme — deep navy / steel gray */
+    --background: 222 47% 7%;
+    --foreground: 210 30% 92%;
+    --card: 220 40% 11%;
+    --card-foreground: 210 30% 92%;
+    --popover: 220 44% 9%;
+    --popover-foreground: 210 30% 92%;
+    --primary: 210 90% 66%;
+    --primary-foreground: 222 47% 9%;
+    --secondary: 217 28% 18%;
+    --secondary-foreground: 210 30% 92%;
+    --muted: 217 28% 16%;
+    --muted-foreground: 215 18% 62%;
+    --accent: 43 74% 56%;
+    --accent-foreground: 222 47% 9%;
+    --gold: 43 74% 56%;
+    --gold-foreground: 222 47% 9%;
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 28% 20%;
+    --input: 217 28% 22%;
+    --ring: 210 90% 66%;
+
+    --sev-critical: 0 84% 64%;
+    --sev-high: 22 92% 60%;
+    --sev-medium: 38 92% 58%;
+    --sev-low: 142 60% 52%;
+    --sev-info: 205 90% 64%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+}
+
+@layer utilities {
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.4) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.4) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .skeleton {
+    @apply relative overflow-hidden bg-muted;
+  }
+  .skeleton::after {
+    @apply absolute inset-0 -translate-x-full animate-[shimmer_1.6s_infinite]
+      bg-gradient-to-r from-transparent via-white/10 to-transparent;
+    content: "";
+  }
+}
